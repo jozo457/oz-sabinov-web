@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="sk" class="scroll-smooth">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>OZ CHPH Sabinov – Oblastné združenie chovateľov poštových holubov Sabinov</title>
+
+   <script src="https://cdn.tailwindcss.com"></script>
+   <script>
+       tailwind.config = {
+           theme: {
+               extend: {
+                   fontFamily: {
+                       sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+                   },
+                   colors: {
+                       navy: {
+                           800: '#163a5f',
+                           900: '#0f2942',
+                           950: '#091a2b',
+                       },
+                       skybrand: {
+                           500: '#0ea5e9',
+                           600: '#0284c7',
+                           700: '#0369a1',
+                       },
+                       goldbrand: {
+                           400: '#fbbf24',
+                           500: '#f59e0b',
+                           600: '#d97706',
+                       }
+                   }
+               }
+           }
+       }
+   </script>
+   <style>
+       @keyframes floatPigeon {
+           0%, 100% { transform: translateY(0px) rotate(0deg); }
+           50% { transform: translateY(-7px) rotate(-1.2deg); }
+       }
+       @keyframes wingBeat {
+           0%, 100% { transform: scaleY(1); }
+           50% { transform: scaleY(0.86); }
+       }
+       .pigeon-float { animation: floatPigeon 5s ease-in-out infinite; }
+       .wing-flap { transform-origin: center bottom; animation: wingBeat 2.4s ease-in-out infinite; }
+       .sky-pattern {
+           background-image:
+               radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+               radial-gradient(rgba(217, 119, 6, 0.14) 1px, transparent 1px);
+           background-size: 32px 32px;
+           background-position: 0 0, 16px 16px;
+       }
+       .route-dot { cursor: pointer; transition: transform 0.2s ease, filter 0.2s ease; }
+       .route-dot:hover { filter: drop-shadow(0 0 8px rgba(217, 119, 6, 0.9)); }
+       @media print {
+           body * { visibility: hidden; }
+           #print-area, #print-area * { visibility: visible; }
+           #print-area {
+               position: absolute;
+               left: 0;
+               top: 0;
+               width: 100%;
+               padding: 20px;
+               background: white;
+               color: black;
+           }
+       }
+   </style>
+</head>
+<body class="bg-[#f8fafc] text-slate-800 antialiased selection:bg-[#0284c7] selection:text-white flex flex-col min-h-screen text-[15px] sm:text-base">
+
+   <div id="toast-box" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm"></div>
+
+   <header class="sticky top-0 z-40 bg-[#0f2942]/95 backdrop-blur-md border-b border-sky-900/60 shadow-lg">
+       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+           <div class="flex items-center justify-between h-20">
+               <a href="#domov" class="flex items-center gap-3.5 group shrink-0">
+                   <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#0284c7] to-sky-400 flex items-center justify-center shadow-lg shadow-sky-500/25 group-hover:scale-105 transition-transform border border-white/20">
+                       <svg class="w-8 h-8 text-white" viewBox="0 0 64 64" fill="none">
+                           <path d="M54 14C46 15 39 19 34 25C30 18 22 14 14 15C19 17 23 20 25 25C17 24 10 27 6 33C12 32 18 34 22 38C16 40 12 45 10 51C16 48 22 47 28 49C26 53 26 57 28 60C32 55 38 52 44 52C53 52 60 44 60 35C60 31 59 27 57 24C60 21 62 17 62 12C59 13 56 13.6 54 14Z" fill="currentColor"/>
+                           <circle cx="51" cy="21" r="1.8" fill="#0f2942"/>
+                       </svg>
+                   </div>
+                   <div>
+                       <div class="flex items-center gap-2">
+                           <span class="font-extrabold text-white text-lg sm:text-xl tracking-tight">OZ CHPH Sabinov</span>
+                           <span class="hidden sm:inline-flex px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#d97706] text-white uppercase tracking-wider">SZ CHPH</span>
+                       </div>
+                       <p class="text-xs text-sky-200/80 hidden sm:block">Oblastné združenie chovateľov poštových holubov</p>
+                   </div>
+               </a>
+
+               <nav class="hidden xl:flex items-center gap-1" aria-label="Hlavná navigácia">
+                   <a href="#domov" class="px-3 py-2 rounded-xl text-sm font-semibold text-white hover:bg-white/10 transition-colors">Domov</a>
+                   <a href="#historia" class="px-3 py-2 rounded-xl text-sm font-medium text-sky-100 hover:text-white hover:bg-white/10 transition-colors">História a ZO</a>
+                   <a href="#trate" class="px-3 py-2 rounded-xl text-sm font-medium text-sky-100 hover:text-white hover:bg-white/10 transition-colors">Pretekový plán</a>
+                   <a href="#vysledky" class="px-3 py-2 rounded-xl text-sm font-medium text-sky-100 hover:text-white hover:bg-white/10 transition-colors flex items-center gap-1.5">
+                       Výsledky
+                       <span class="w-2 h-2 rounded-full bg-[#d97706] animate-pulse"></span>
+                   </a>
+                   <a href="#aktuality" class="px-3 py-2 rounded-xl text-sm font-medium text-sky-100 hover:text-white hover:bg-white/10 transition-colors">Aktuality</a>
+                   <a href="#dokumenty" class="px-3 py-2 rounded-xl text-sm font-medium text-sky-100 hover:text-white hover:bg-white/10 transition-colors">Dokumenty</a>
+                   <a href="#galeria" class="px-3 py-2 rounded-xl text-sm font-medium text-sky-100 hover:text-white hover:bg-white/10 transition-colors">Galéria</a>
+                   <a href="#diskusia" class="px-3 py-2 rounded-xl text-sm font-medium text-sky-100 hover:text-white hover:bg-white/10 transition-colors">Diskusia</a>
+                   <a href="#kontakty" class="ml-2 px-4 py-2 rounded-xl text-sm font-bold bg-[#0284c7] hover:bg-sky-500 text-white transition-all shadow-md shadow-sky-600/30">Kontakty</a>
+               </nav>
+
+               <button onclick="toggleMobileMenu()" class="xl:hidden p-3 rounded-xl text-sky-100 hover:text-white hover:bg-white/10 transition-colors" aria-label="Otvoriť menu">
+                   <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                   </svg>
+                   <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                   </svg>
+               </button>
+           </div>
+       </div>
+
+       <div id="mobile-menu" class="hidden xl:hidden bg-[#0f2942] border-t border-sky-900/80 px-4 pt-3 pb-6 space-y-1 shadow-2xl max-h-[82vh] overflow-y-auto">
+           <a href="#domov" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-semibold text-white bg-white/10">Domov</a>
+           <a href="#historia" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-sky-100 hover:bg-white/10">História a 6 ZO</a>
+           <a href="#trate" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-sky-100 hover:bg-white/10">Pretekový plán a mapa</a>
+           <a href="#vysledky" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-sky-100 hover:bg-white/10">Výsledky pretekov</a>
+           <a href="#aktuality" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-sky-100 hover:bg-white/10">Aktuality</a>
+           <a href="#dokumenty" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-sky-100 hover:bg-white/10">Dokumenty a tlačivá</a>
+           <a href="#galeria" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-sky-100 hover:bg-white/10">Galéria</a>
+           <a href="#diskusia" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-sky-100 hover:bg-white/10">Diskusia chovateľov</a>
+           <a href="#kontakty" onclick="closeMobileMenu()" class="block px-4 py-3 mt-2 rounded-xl text-base font-bold text-center bg-[#0284c7] text-white">Kontakty</a>
+       </div>
+   </header>
+
+   <main class="flex-grow">
+       <section id="domov" class="relative bg-gradient-to-br from-[#091a2b] via-[#0f2942] to-[#163a5f] text-white overflow-hidden sky-pattern">
+           <div class="absolute -top-28 -right-28 w-[30rem] h-[30rem] bg-[#0284c7]/25 rounded-full blur-3xl pointer-events-none"></div>
+           <div class="absolute bottom-0 left-12 w-96 h-96 bg-[#d97706]/15 rounded-full blur-3xl pointer-events-none"></div>
+
+           <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 lg:pt-16 lg:pb-20">
+               <div class="grid lg:grid-cols-12 gap-10 items-center">
+                   <div class="lg:col-span-7 space-y-6">
+                       <div class="inline-flex flex-wrap items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-sky-400/30 text-xs sm:text-sm font-semibold text-sky-200">
+                           <span class="w-2.5 h-2.5 rounded-full bg-[#d97706]"></span>
+                           Región Šariš • Okres Sabinov • Člen SZ CHPH
+                       </div>
+
+                       <h1 class="font-extrabold text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.13] tracking-tight text-white">
+                           Oblastné združenie chovateľov poštových holubov <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-[#38bdf8] to-[#fbbf24]">Sabinov</span>
+                       </h1>
+
+                       <p class="text-base sm:text-lg text-sky-100/90 leading-relaxed max-w-2xl">
+                           Spájame bohatú tradíciu holubárskeho športu v regióne <strong class="text-white font-semibold">Šariš</strong>, poctivú chovateľskú prácu, férové športové pretekanie pod hlavičkou <strong class="text-white font-semibold">SZ CHPH</strong> a odovzdávanie odkazu našich otcov a dedov ďalším generáciám.
+                       </p>
+
+                       <div class="flex flex-wrap items-center gap-3.5 pt-1">
+                           <a href="#vysledky" class="px-6 py-3.5 rounded-2xl bg-[#0284c7] hover:bg-sky-500 text-white font-bold text-base transition-all shadow-lg shadow-sky-600/30 flex items-center gap-2">
+                               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                               Výsledky pretekov
+                           </a>
+                           <a href="#trate" class="px-6 py-3.5 rounded-2xl bg-[#d97706] hover:bg-amber-500 text-white font-bold text-base transition-all shadow-lg shadow-amber-600/25 flex items-center gap-2">
+                               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+                               Mapa tratí a plán
+                           </a>
+                       </div>
+
+                       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
+                           <div class="p-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15">
+                               <div class="font-extrabold text-2xl sm:text-3xl text-sky-300">1996</div>
+                               <div class="text-xs sm:text-sm text-sky-100/80 font-medium mt-0.5">Rok založenia OZ</div>
+                           </div>
+                           <div class="p-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15">
+                               <div class="font-extrabold text-2xl sm:text-3xl text-[#fbbf24]">2009</div>
+                               <div class="text-xs sm:text-sm text-sky-100/80 font-medium mt-0.5">Obnovenie samostatnosti</div>
+                           </div>
+                           <div class="p-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15">
+                               <div class="font-extrabold text-2xl sm:text-3xl text-white">125</div>
+                               <div class="text-xs sm:text-sm text-sky-100/80 font-medium mt-0.5">Aktívnych chovateľov</div>
+                           </div>
+                           <div class="p-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15">
+                               <div class="font-extrabold text-2xl sm:text-3xl text-sky-300">6 ZO</div>
+                               <div class="text-xs sm:text-sm text-sky-100/80 font-medium mt-0.5">Základných organizácií</div>
+                           </div>
+                       </div>
+                   </div>
+
+                   <div class="lg:col-span-5 space-y-4">
+                       <div class="rounded-3xl bg-[#091a2b]/80 border border-sky-700/60 overflow-hidden shadow-2xl">
+                           <svg class="w-full h-auto block" viewBox="0 0 560 350" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrácia poštových holubov letiacich nad Šarišským hradom pri východe slnka">
+                               <defs>
+                                   <linearGradient id="heroSky" x1="280" y1="0" x2="280" y2="350" gradientUnits="userSpaceOnUse">
+                                       <stop offset="0%" stop-color="#0b2239"/>
+                                       <stop offset="48%" stop-color="#0284c7"/>
+                                       <stop offset="82%" stop-color="#f59e0b"/>
+                                       <stop offset="100%" stop-color="#fde68a"/>
+                                   </linearGradient>
+                                   <radialGradient id="sunGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(425 205) scale(135)">
+                                       <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.95"/>
+                                       <stop offset="45%" stop-color="#fbbf24" stop-opacity="0.45"/>
+                                       <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+                                   </radialGradient>
+                                   <linearGradient id="pigeonBody" x1="0" y1="0" x2="1" y2="1">
+                                       <stop offset="0%" stop-color="#f8fafc"/>
+                                       <stop offset="45%" stop-color="#94a3b8"/>
+                                       <stop offset="100%" stop-color="#334155"/>
+                                   </linearGradient>
+                                   <linearGradient id="pigeonWing" x1="0" y1="0" x2="0" y2="1">
+                                       <stop offset="0%" stop-color="#e2e8f0"/>
+                                       <stop offset="65%" stop-color="#64748b"/>
+                                       <stop offset="100%" stop-color="#1e293b"/>
+                                   </linearGradient>
+                               </defs>
+                               <rect width="560" height="350" fill="url(#heroSky)"/>
+                               <circle cx="425" cy="205" r="135" fill="url(#sunGlow)"/>
+                               <circle cx="425" cy="205" r="34" fill="#fef9c3"/>
+                               <path d="M40 95C65 82 110 84 135 96C155 88 188 92 205 104H25C25 99 32 97 40 95Z" fill="#ffffff" fill-opacity="0.18"/>
+                               <path d="M310 68C335 56 375 58 398 70C418 63 446 67 460 77H295C295 72 302 70 310 68Z" fill="#ffffff" fill-opacity="0.16"/>
+                               <path d="M0 245 Q 95 195 195 228 T 395 212 T 560 230 L 560 350 L 0 350 Z" fill="#1e3a5f" fill-opacity="0.72"/>
+                               <path d="M0 285 Q 110 250 185 212 Q 230 190 275 218 Q 370 258 560 272 L 560 350 L 0 350 Z" fill="#0f2942"/>
+                               <g fill="#091a2b">
+                                   <rect x="206" y="182" width="18" height="26" rx="1"/>
+                                   <path d="M204 182H208V178H211V182H214V178H217V182H220V178H223V182H225V185H204V182Z"/>
+                                   <rect x="190" y="193" width="48" height="16"/>
+                                   <path d="M188 193H193V189H197V193H202V189H206V193H238V196H188V193Z"/>
+                                   <rect x="236" y="197" width="14" height="14"/>
+                               </g>
+                               <path d="M0 308 Q 160 282 320 305 T 560 294 L 560 350 L 0 350 Z" fill="#091a2b"/>
+                               <path d="M120 350 Q 220 322 365 328 T 560 318 L 560 350 Z" fill="#0284c7" fill-opacity="0.28"/>
+                               <g stroke="#f8fafc" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.88">
+                                   <path d="M320 112 Q 328 104 335 111 Q 342 104 350 112"/>
+                                   <path d="M358 96 Q 365 89 371 95 Q 377 89 384 96"/>
+                                   <path d="M388 124 Q 394 118 400 123 Q 406 118 412 124"/>
+                                   <path d="M292 132 Q 297 127 302 131 Q 307 127 312 132"/>
+                                   <path d="M424 106 Q 429 101 434 105 Q 439 101 444 106"/>
+                               </g>
+                               <g class="pigeon-float" transform="translate(88, 62)">
+                                   <path d="M118 76 C 95 25, 45 10, 14 22 C 36 42, 66 64, 96 84 Z" fill="#475569" stroke="#1e293b" stroke-width="1.5"/>
+                                   <path d="M72 104 L 14 134 L 24 148 L 84 116 Z" fill="#64748b" stroke="#1e293b" stroke-width="1.5"/>
+                                   <path d="M26 128 L 34 142 L 22 148 L 14 134 Z" fill="#0f172a"/>
+                                   <path d="M74 102 C 92 78, 134 68, 168 74 C 184 77, 198 66, 208 66 C 218 66, 224 74, 222 82 C 220 90, 210 94, 202 98 C 188 114, 152 124, 112 118 C 94 116, 80 110, 74 102 Z" fill="url(#pigeonBody)" stroke="#1e293b" stroke-width="1.8"/>
+                                   <path d="M174 75 C 186 76, 196 84, 192 96 C 182 100, 170 94, 174 75 Z" fill="#0ea5e9" fill-opacity="0.35"/>
+                                   <path d="M222 77 L 236 81 L 221 85 Z" fill="#334155"/>
+                                   <ellipse cx="220" cy="77" rx="3.5" ry="2.2" fill="#ffffff"/>
+                                   <circle cx="209" cy="75" r="3.6" fill="#f59e0b"/>
+                                   <circle cx="209" cy="75" r="1.7" fill="#091a2b"/>
+                                   <g class="wing-flap">
+                                       <path d="M148 84 C 132 34, 88 2, 42 4 C 58 34, 82 68, 112 96 C 126 98, 140 92, 148 84 Z" fill="url(#pigeonWing)" stroke="#0f172a" stroke-width="1.8"/>
+                                       <path d="M74 28 C 88 46, 102 64, 118 82" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+                                       <path d="M60 36 C 74 54, 90 72, 106 88" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>
+                                       <path d="M48 14 L 78 44 M54 24 L 84 54 M62 36 L 92 64 M72 48 L 100 74" stroke="#cbd5e1" stroke-width="1.2" opacity="0.75"/>
+                                   </g>
+                                   <path d="M118 117 L 104 128 M124 117 L 112 130" stroke="#e11d48" stroke-width="2.6" stroke-linecap="round"/>
+                                   <rect x="106" y="121" width="6" height="4" rx="1" fill="#fbbf24"/>
+                               </g>
+                               <rect x="16" y="310" width="252" height="26" rx="13" fill="#091a2b" fill-opacity="0.78"/>
+                               <text x="28" y="327" fill="#e0f2fe" font-size="11.5" font-weight="600" font-family="sans-serif">Dolet pretekárov nad Šarišským hradom</text>
+                           </svg>
+
+                           <div class="p-5 bg-[#0f2942] border-t border-sky-800/70">
+                               <div class="flex items-center justify-between gap-2 mb-2">
+                                   <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#fbbf24]">
+                                       <span class="w-2 h-2 rounded-full bg-[#fbbf24] animate-ping"></span>
+                                       Najbližší pretek v kalendári
+                                   </span>
+                                   <span class="text-xs font-mono text-sky-200 bg-white/10 px-2.5 py-0.5 rounded-lg">Trať: 490 km</span>
+                               </div>
+                               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                   <div>
+                                       <h2 class="font-bold text-lg text-white">Kolín (Česká republika)</h2>
+                                       <p class="text-xs sm:text-sm text-sky-200/85">Košovanie: piatok 17:30 – 19:30 • Stredisko Sabinov</p>
+                                   </div>
+                                   <div id="next-race-countdown" class="px-3.5 py-2 rounded-xl bg-[#0284c7]/25 border border-sky-400/30 text-center shrink-0">
+                                       <span class="block text-xs text-sky-200">Štart preteku</span>
+                                       <span class="font-extrabold text-sm text-white">Nedeľa 06:30</span>
+                                   </div>
+                               </div>
+                           </div>
+                       </div>
+                   </div>
+               </div>
+
+               <div class="mt-10 rounded-3xl bg-white text-slate-800 p-6 sm:p-7 shadow-xl border-l-8 border-[#d97706]">
+                   <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                       <div class="space-y-1.5 max-w-4xl">
+                           <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-[#d97706] text-xs font-extrabold uppercase tracking-wide">
+                               Aktuálne info pre kolegov – holubárov
+                           </span>
+                           <h2 class="font-extrabold text-xl text-[#0f2942]">
+                               Vážení kolegovia – holubári!
+                           </h2>
+                           <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                               Pripravili sme pre Vás novú, prehľadnú webovú stránku nášho oblastného združenia, aby ste mali výsledky pretekov, mapu tratí, dokumenty a aktuálne oznamy vždy po ruke aj offline v notebooku či v mobile. Na podstránke <a href="#diskusia" class="text-[#0284c7] font-bold underline hover:text-sky-700">Diskusia</a> nám môžete napísať, čo Vám ešte chýba alebo pridať vaše námety k sezóne.
+                           </p>
+                       </div>
+                       <a href="#diskusia" class="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#0f2942] hover:bg-[#163a5f] text-white font-bold text-sm sm:text-base transition-all shadow-md">
+                           <span>Otvoriť Diskusiu</span>
+                           <span>→</span>
+                       </a>
+                   </div>
+               </div>
+           </div>
+       </section>
+
+       <section id="historia" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+           <div class="grid lg:grid-cols-12 gap-10 items-center mb-14">
+               <div class="lg:col-span-7 space-y-4">
+                   <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#0284c7]/10 text-[#0284c7] text-xs sm:text-sm font-bold uppercase tracking-wider">
+                       História a poslanie OZ
+                   </span>
+                   <h2 class="font-extrabold text-3xl sm:text-4xl text-[#0f2942] leading-tight">
+                       Tradícia chovu poštových holubov v regióne Šariš
+                   </h2>
+                   <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                       Oblastné združenie chovateľov poštových holubov Sabinov pôsobí pod <strong>Slovenským zväzom chovateľov poštových holubov (SZ CHPH)</strong> a združuje 125 aktívnych chovateľov v 6 základných organizáciách okresu Sabinov.
+                   </p>
+                   <p class="text-slate-600 text-base leading-relaxed">
+                       Našim hlavným cieľom je organizovanie kvalitných športových pretekov, zveľaďovanie klubových priestorov, usporadúvanie oblastných výstav a predovšetkým uchovanie ušľachtilého odkazu našich otcov a dedov pre deti a mládež.
+                   </p>
+               </div>
+
+               <div class="lg:col-span-5">
+                   <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-md">
+                       <svg class="w-full h-auto rounded-2xl" viewBox="0 0 460 300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Detailný portrét poštového holuba s obrúčkou na nohe">
+                           <defs>
+                               <linearGradient id="portraitBg" x1="0" y1="0" x2="460" y2="300" gradientUnits="userSpaceOnUse">
+                                   <stop offset="0%" stop-color="#0f2942"/>
+                                   <stop offset="100%" stop-color="#0284c7"/>
+                               </linearGradient>
+                               <linearGradient id="chestGrad" x1="180" y1="90" x2="290" y2="210" gradientUnits="userSpaceOnUse">
+                                   <stop offset="0%" stop-color="#cbd5e1"/>
+                                   <stop offset="50%" stop-color="#64748b"/>
+                                   <stop offset="100%" stop-color="#334155"/>
+                               </linearGradient>
+                           </defs>
+                           <rect width="460" height="300" rx="16" fill="url(#portraitBg)"/>
+                           <circle cx="340" cy="95" r="85" stroke="#38bdf8" stroke-opacity="0.2" stroke-width="1.5" stroke-dasharray="5 5"/>
+                           <circle cx="340" cy="95" r="55" stroke="#fbbf24" stroke-opacity="0.35" stroke-width="1.5"/>
+                           <rect x="65" y="242" width="330" height="18" rx="6" fill="#92400e"/>
+                           <rect x="65" y="242" width="330" height="5" rx="2" fill="#d97706"/>
+                           <path d="M155 186 L 78 232 L 96 244 L 178 202 Z" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+                           <path d="M94 222 L 106 238 L 92 244 L 80 230 Z" fill="#091a2b"/>
+                           <path d="M156 184 C 164 134, 198 86, 232 62 C 244 46, 266 44, 278 56 C 288 66, 286 82, 276 92 C 294 118, 298 158, 274 188 C 250 212, 194 210, 156 184 Z" fill="url(#chestGrad)" stroke="#0f172a" stroke-width="2"/>
+                           <path d="M234 72 C 252 72, 272 86, 274 106 C 254 112, 230 104, 224 88 Z" fill="#10b981" fill-opacity="0.28"/>
+                           <path d="M232 86 C 252 88, 274 100, 276 118 C 256 124, 230 116, 224 100 Z" fill="#a855f7" fill-opacity="0.22"/>
+                           <path d="M162 178 C 174 132, 212 108, 254 118 C 272 134, 268 168, 238 186 C 208 200, 174 196, 162 178 Z" fill="#64748b" stroke="#0f172a" stroke-width="2"/>
+                           <g fill="#1e293b" opacity="0.85">
+                               <ellipse cx="212" cy="134" rx="6" ry="3.5" transform="rotate(-18 212 134)"/>
+                               <ellipse cx="228" cy="138" rx="6" ry="3.5" transform="rotate(-18 228 138)"/>
+                               <ellipse cx="244" cy="144" rx="6" ry="3.5" transform="rotate(-18 244 144)"/>
+                               <ellipse cx="198" cy="148" rx="7" ry="4" transform="rotate(-18 198 148)"/>
+                               <ellipse cx="216" cy="152" rx="7" ry="4" transform="rotate(-18 216 152)"/>
+                               <ellipse cx="234" cy="158" rx="7" ry="4" transform="rotate(-18 234 158)"/>
+                               <path d="M180 166 Q 214 176 246 170" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+                           </g>
+                           <path d="M282 62 L 304 69 L 281 74 Z" fill="#1e293b"/>
+                           <ellipse cx="280" cy="63" rx="5" ry="3.5" fill="#ffffff"/>
+                           <circle cx="266" cy="60" r="5.5" fill="#f59e0b"/>
+                           <circle cx="266" cy="60" r="2.6" fill="#091a2b"/>
+                           <circle cx="267.5" cy="58.5" r="1" fill="#ffffff"/>
+                           <path d="M214 202 L 208 242 M208 242 L 194 244 M208 242 L 222 244" stroke="#e11d48" stroke-width="4" stroke-linecap="round"/>
+                           <path d="M242 202 L 246 242 M246 242 L 232 244 M246 242 L 260 244" stroke="#e11d48" stroke-width="4" stroke-linecap="round"/>
+                           <rect x="202" y="218" width="11" height="8" rx="2" fill="#fbbf24" stroke="#92400e" stroke-width="1"/>
+                           <rect x="239" y="220" width="11" height="8" rx="2" fill="#38bdf8" stroke="#0369a1" stroke-width="1"/>
+                           <rect x="24" y="22" width="175" height="44" rx="12" fill="#091a2b" fill-opacity="0.72"/>
+                           <text x="36" y="40" fill="#fbbf24" font-size="11" font-weight="700" font-family="sans-serif">POŠTOVÝ HOLUB SZ CHPH</text>
+                           <text x="36" y="56" fill="#e2e8f0" font-size="11" font-family="sans-serif">Modrý kapratý • Krúžok SK</text>
+                       </svg>
+                   </div>
+               </div>
+           </div>
+
+           <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-14">
+               <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+                   <span class="inline-block px-3 py-1 rounded-xl bg-[#0284c7]/15 text-[#0284c7] font-extrabold text-sm mb-3">1996</span>
+                   <h3 class="font-bold text-lg text-[#0f2942] mb-2">Vznik OZ CHPH Sabinov</h3>
+                   <p class="text-slate-600 text-sm sm:text-base leading-relaxed">Založenie oblastného združenia v regióne Šariš s cieľom zastrešiť chovateľov poštových holubov v okrese Sabinov.</p>
+               </div>
+               <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+                   <span class="inline-block px-3 py-1 rounded-xl bg-slate-100 text-[#0f2942] font-extrabold text-sm mb-3">2003 – 2008</span>
+                   <h3 class="font-bold text-lg text-[#0f2942] mb-2">Pôsobenie pod OZ Prešov</h3>
+                   <p class="text-slate-600 text-sm sm:text-base leading-relaxed">Obdobie spoločných pretekov, koordinácie dopravy a úzkej spolupráce chovateľov v rámci veľkého OZ CHPH Prešov.</p>
+               </div>
+               <div class="bg-[#0f2942] text-white rounded-3xl p-6 shadow-lg">
+                   <span class="inline-block px-3 py-1 rounded-xl bg-[#d97706] text-white font-extrabold text-sm mb-3">2009</span>
+                   <h3 class="font-bold text-lg text-white mb-2">Obnovenie samostatnosti</h3>
+                   <p class="text-sky-100/90 text-sm sm:text-base leading-relaxed">Odčlenenie a znovuzrodenie samostatného OZ CHPH Sabinov pod Slovenským zväzom chovateľov poštových holubov.</p>
+               </div>
+               <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+                   <span class="inline-block px-3 py-1 rounded-xl bg-emerald-100 text-emerald-800 font-extrabold text-sm mb-3">Súčasnosť</span>
+                   <h3 class="font-bold text-lg text-[#0f2942] mb-2">125 členov a 6 ZO</h3>
+                   <p class="text-slate-600 text-sm sm:text-base leading-relaxed">Popredné umiestnenia v rámci SZ CHPH aj na medzinárodných tratiach a aktívna práca s mladými chovateľmi.</p>
+               </div>
+           </div>
+
+           <div class="grid md:grid-cols-3 gap-6 mb-14">
+               <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm hover:border-[#0284c7] transition-all">
+                   <div class="w-12 h-12 rounded-2xl bg-[#0284c7]/15 text-[#0284c7] flex items-center justify-center mb-4">
+                       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                   </div>
+                   <h3 class="font-bold text-xl text-[#0f2942] mb-2">Hobby-športové preteky</h3>
+                   <p class="text-slate-600 text-base leading-relaxed">Pravidelné preteky starých aj mladých holubov od krátkych tratí až po medzinárodné maratóny s elektronickým konštatovaním doletov.</p>
+               </div>
+               <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm hover:border-[#d97706] transition-all">
+                   <div class="w-12 h-12 rounded-2xl bg-amber-100 text-[#d97706] flex items-center justify-center mb-4">
+                       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                   </div>
+                   <h3 class="font-bold text-xl text-[#0f2942] mb-2">Brigádnická a výstavnícka činnosť</h3>
+                   <p class="text-slate-600 text-base leading-relaxed">Spoločná údržba klubovní, modernizácia košovacieho strediska a organizovanie obľúbených oblastných výstav v Sabinove.</p>
+               </div>
+               <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm hover:border-[#0284c7] transition-all">
+                   <div class="w-12 h-12 rounded-2xl bg-[#0f2942] text-sky-300 flex items-center justify-center mb-4">
+                       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                   </div>
+                   <h3 class="font-bold text-xl text-[#0f2942] mb-2">Odkaz otcov a dedov pre deti</h3>
+                   <p class="text-slate-600 text-base leading-relaxed">Vedieme mládež k láske k prírode, zodpovednosti a priateľstvu, aby sa holubárska tradícia na Šariši zachovala pre ďalšie generácie.</p>
+               </div>
+           </div>
+
+           <div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm">
+               <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                   <div>
+                       <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#0284c7]">Organizačná štruktúra</span>
+                       <h3 class="font-extrabold text-2xl sm:text-3xl text-[#0f2942] mt-1">6 Základných organizácií (ZO) OZ Sabinov</h3>
+                       <p class="text-slate-600 text-sm sm:text-base mt-1">Kliknite na jednotlivú organizáciu pre zobrazenie podrobností, miesta košovania a kontaktu.</p>
+                   </div>
+                   <div class="px-4 py-2.5 rounded-2xl bg-[#f8fafc] border border-slate-200 text-sm font-bold text-[#0f2942]">
+                       Spolu <span class="text-[#0284c7]">125 členov</span> v 6 ZO
+                   </div>
+               </div>
+               <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" id="zo-grid"></div>
+           </div>
+       </section>
+
+       <section id="trate" class="py-16 sm:py-24 bg-slate-100/90 border-y border-slate-200">
+           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+               <div class="max-w-3xl mb-10">
+                   <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#0284c7]">Letové koridory a harmonogram</span>
+                   <h2 class="font-extrabold text-3xl sm:text-4xl text-[#0f2942] mt-1">Pretekový plán a interaktívna mapa tratí</h2>
+                   <p class="text-slate-700 mt-2 text-base sm:text-lg">Kliknite na ktorékoľvek vypúšťacie miesto na mape strednej Európy a pozrite si vzdušnú vzdialenosť do Sabinova, azimut letu a kategóriu preteku.</p>
+               </div>
+
+               <div class="grid lg:grid-cols-12 gap-8 items-start mb-10">
+                   <div class="lg:col-span-7 bg-[#0f2942] rounded-3xl p-4 sm:p-6 shadow-xl border border-sky-900">
+                       <div class="flex items-center justify-between mb-3 px-1">
+                           <span class="text-xs sm:text-sm font-bold text-sky-200">Mapa vypúšťacích miest → Cieľ: OZ Sabinov</span>
+                           <span class="text-xs text-[#fbbf24] font-semibold">Klikni na bod na mape</span>
+                       </div>
+                       <svg class="w-full h-auto rounded-2xl bg-[#091a2b]" viewBox="0 0 640 380" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interaktívna mapa pretekárskych tratí OZ CHPH Sabinov">
+                           <g stroke="#1e3a5f" stroke-width="1" stroke-dasharray="4 4">
+                               <line x1="0" y1="76" x2="640" y2="76"/><line x1="0" y1="152" x2="640" y2="152"/><line x1="0" y1="228" x2="640" y2="228"/><line x1="0" y1="304" x2="640" y2="304"/>
+                               <line x1="128" y1="0" x2="128" y2="380"/><line x1="256" y1="0" x2="256" y2="380"/><line x1="384" y1="0" x2="384" y2="380"/><line x1="512" y1="0" x2="512" y2="380"/>
+                           </g>
+                           <path d="M465 232 L 510 218 L 575 216 L 598 228 L 580 250 L 525 258 L 472 254 Z" fill="#163a5f" stroke="#38bdf8" stroke-width="1.5"/>
+                           <text x="515" y="246" fill="#7dd3fc" font-size="10" font-weight="700" font-family="sans-serif">SLOVENSKO</text>
+                           <path d="M335 186 L 395 168 L 465 188 L 472 228 L 415 234 L 350 220 Z" fill="#133252" stroke="#38bdf8" stroke-opacity="0.6" stroke-width="1.2"/>
+                           <text x="385" y="208" fill="#94a3b8" font-size="10" font-weight="600" font-family="sans-serif">ČESKO</text>
+                           <path d="M210 92 L 330 85 L 355 165 L 325 215 L 235 210 L 205 145 Z" fill="#102a45" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.2"/>
+                           <text x="255" y="145" fill="#94a3b8" font-size="10" font-weight="600" font-family="sans-serif">NEMECKO</text>
+                           <path d="M85 118 L 165 108 L 185 152 L 115 166 Z" fill="#102a45" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.2"/>
+                           <text x="102" y="142" fill="#94a3b8" font-size="9.5" font-weight="600" font-family="sans-serif">BELGICKO</text>
+                           <g stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 5" opacity="0.8">
+                               <path d="M118 134 Q 335 142 556 226"/><path d="M276 122 Q 415 152 556 226"/><path d="M336 164 Q 445 182 556 226"/>
+                               <path d="M346 196 Q 450 205 556 226"/><path d="M372 184 Q 465 198 556 226"/><path d="M412 192 Q 485 204 556 226"/>
+                           </g>
+                           <circle cx="556" cy="226" r="14" fill="#d97706" fill-opacity="0.28"/>
+                           <circle cx="556" cy="226" r="6.5" fill="#fbbf24" stroke="#ffffff" stroke-width="2"/>
+                           <text x="532" y="210" fill="#fbbf24" font-size="11.5" font-weight="800" font-family="sans-serif">SABINOV</text>
+                           <g class="route-dot" onclick="selectRoutePoint('oostende')">
+                               <circle cx="118" cy="134" r="7" fill="#0284c7" stroke="#ffffff" stroke-width="2"/>
+                               <text x="76" y="122" fill="#ffffff" font-size="10.5" font-weight="700" font-family="sans-serif">Oostende (1250 km)</text>
+                           </g>
+                           <g class="route-dot" onclick="selectRoutePoint('magdeburg')">
+                               <circle cx="276" cy="122" r="7" fill="#0284c7" stroke="#ffffff" stroke-width="2"/>
+                               <text x="226" y="109" fill="#ffffff" font-size="10.5" font-weight="700" font-family="sans-serif">Magdeburg (760 km)</text>
+                           </g>
+                           <g class="route-dot" onclick="selectRoutePoint('drazdany')">
+                               <circle cx="336" cy="164" r="6.5" fill="#0284c7" stroke="#ffffff" stroke-width="2"/>
+                               <text x="268" y="160" fill="#e0f2fe" font-size="10" font-weight="700" font-family="sans-serif">Drážďany</text>
+                           </g>
+                           <g class="route-dot" onclick="selectRoutePoint('cheb')">
+                               <circle cx="346" cy="196" r="6.5" fill="#0284c7" stroke="#ffffff" stroke-width="2"/>
+                               <text x="312" y="212" fill="#e0f2fe" font-size="10" font-weight="700" font-family="sans-serif">Cheb</text>
+                           </g>
+                           <g class="route-dot" onclick="selectRoutePoint('chomutov')">
+                               <circle cx="372" cy="184" r="6.5" fill="#0284c7" stroke="#ffffff" stroke-width="2"/>
+                               <text x="358" y="174" fill="#e0f2fe" font-size="10" font-weight="700" font-family="sans-serif">Chomutov</text>
+                           </g>
+                           <g class="route-dot" onclick="selectRoutePoint('kolin')">
+                               <circle cx="412" cy="192" r="7" fill="#d97706" stroke="#ffffff" stroke-width="2"/>
+                               <text x="418" y="185" fill="#fde68a" font-size="10.5" font-weight="700" font-family="sans-serif">Kolín (490 km)</text>
+                           </g>
+                       </svg>
+                   </div>
+
+                   <div class="lg:col-span-5 space-y-4">
+                       <div id="route-detail-card" class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm"></div>
+                       <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm">
+                           <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Rýchly výber vypúšťacieho miesta:</p>
+                           <div class="flex flex-wrap gap-2">
+                               <button onclick="selectRoutePoint('kolin')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-[#0284c7] hover:text-white text-sm font-semibold text-[#0f2942] transition-colors">Kolín (490 km)</button>
+                               <button onclick="selectRoutePoint('chomutov')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-[#0284c7] hover:text-white text-sm font-semibold text-[#0f2942] transition-colors">Chomutov (570 km)</button>
+                               <button onclick="selectRoutePoint('drazdany')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-[#0284c7] hover:text-white text-sm font-semibold text-[#0f2942] transition-colors">Drážďany (620 km)</button>
+                               <button onclick="selectRoutePoint('cheb')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-[#0284c7] hover:text-white text-sm font-semibold text-[#0f2942] transition-colors">Cheb (640 km)</button>
+                               <button onclick="selectRoutePoint('magdeburg')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-[#0284c7] hover:text-white text-sm font-semibold text-[#0f2942] transition-colors">Magdeburg (760 km)</button>
+                               <button onclick="selectRoutePoint('oostende')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-[#0284c7] hover:text-white text-sm font-semibold text-[#0f2942] transition-colors">Oostende (1250 km)</button>
+                           </div>
+                       </div>
+                   </div>
+               </div>
+
+               <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                   <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                       <h3 class="font-extrabold text-xl text-[#0f2942]">Harmonogram pretekovej sezóny OZ CHPH Sabinov</h3>
+                       <span class="px-3 py-1 rounded-full bg-sky-100 text-[#0284c7] text-xs font-bold">Staré holuby • Mladé holuby • Dlhé trate</span>
+                   </div>
+                   <div class="overflow-x-auto">
+                       <table class="w-full text-left border-collapse">
+                           <thead>
+                               <tr class="bg-[#0f2942] text-white text-xs sm:text-sm uppercase tracking-wider">
+                                   <th class="py-3.5 px-4 sm:px-6 font-bold">Termín</th>
+                                   <th class="py-3.5 px-4 sm:px-6 font-bold">Vypúšťacie miesto</th>
+                                   <th class="py-3.5 px-4 sm:px-6 font-bold">Krajina</th>
+                                   <th class="py-3.5 px-4 sm:px-6 font-bold text-right">Vzdialenosť</th>
+                                   <th class="py-3.5 px-4 sm:px-6 font-bold">Kategória</th>
+                               </tr>
+                           </thead>
+                           <tbody class="divide-y divide-slate-100 text-sm sm:text-base">
+                               <tr class="hover:bg-sky-50/60"><td class="py-3.5 px-4 sm:px-6 font-semibold">03. 05.</td><td class="py-3.5 px-4 sm:px-6 font-bold text-[#0f2942]">Žilina (Nácvik)</td><td class="py-3.5 px-4 sm:px-6">Slovensko</td><td class="py-3.5 px-4 sm:px-6 text-right font-mono font-bold text-[#0284c7]">185 km</td><td class="py-3.5 px-4 sm:px-6"><span class="px-2.5 py-1 rounded-lg bg-sky-100 text-[#0284c7] text-xs font-bold">Staré holuby</span></td></tr>
+                               <tr class="hover:bg-sky-50/60"><td class="py-3.5 px-4 sm:px-6 font-semibold">10. 05.</td><td class="py-3.5 px-4 sm:px-6 font-bold text-[#0f2942]">Olomouc</td><td class="py-3.5 px-4 sm:px-6">Česká republika</td><td class="py-3.5 px-4 sm:px-6 text-right font-mono font-bold text-[#0284c7]">285 km</td><td class="py-3.5 px-4 sm:px-6"><span class="px-2.5 py-1 rounded-lg bg-sky-100 text-[#0284c7] text-xs font-bold">Staré holuby</span></td></tr>
+                               <tr class="hover:bg-sky-50/60"><td class="py-3.5 px-4 sm:px-6 font-semibold">24. 05.</td><td class="py-3.5 px-4 sm:px-6 font-bold text-[#0f2942]">Kolín</td><td class="py-3.5 px-4 sm:px-6">Česká republika</td><td class="py-3.5 px-4 sm:px-6 text-right font-mono font-bold text-[#0284c7]">490 km</td><td class="py-3.5 px-4 sm:px-6"><span class="px-2.5 py-1 rounded-lg bg-sky-100 text-[#0284c7] text-xs font-bold">Staré holuby</span></td></tr>
+                               <tr class="hover:bg-sky-50/60"><td class="py-3.5 px-4 sm:px-6 font-semibold">07. 06.</td><td class="py-3.5 px-4 sm:px-6 font-bold text-[#0f2942]">Chomutov</td><td class="py-3.5 px-4 sm:px-6">Česká republika</td><td class="py-3.5 px-4 sm:px-6 text-right font-mono font-bold text-[#0284c7]">570 km</td><td class="py-3.5 px-4 sm:px-6"><span class="px-2.5 py-1 rounded-lg bg-sky-100 text-[#0284c7] text-xs font-bold">Staré holuby</span></td></tr>
+                               <tr class="hover:bg-sky-50/60"><td class="py-3.5 px-4 sm:px-6 font-semibold">21. 06.</td><td class="py-3.5 px-4 sm:px-6 font-bold text-[#0f2942]">Drážďany</td><td class="py-3.5 px-4 sm:px-6">Nemecko</td><td class="py-3.5 px-4 sm:px-6 text-right font-mono font-bold text-[#d97706]">620 km</td><td class="py-3.5 px-4 sm:px-6"><span class="px-2.5 py-1 rounded-lg bg-amber-100 text-[#d97706] text-xs font-bold">Dlhé trate</span></td></tr>
+                               <tr class="hover:bg-sky-50/60"><td class="py-3.5 px-4 sm:px-6 font-semibold">05. 07.</td><td class="py-3.5 px-4 sm:px-6 font-bold text-[#0f2942]">Magdeburg</td><td class="py-3.5 px-4 sm:px-6">Nemecko</td><td class="py-3.5 px-4 sm:px-6 text-right font-mono font-bold text-[#d97706]">760 km</td><td class="py-3.5 px-4 sm:px-6"><span class="px-2.5 py-1 rounded-lg bg-amber-100 text-[#d97706] text-xs font-bold">Dlhé trate</span></td></tr>
+                               <tr class="hover:bg-sky-50/60"><td class="py-3.5 px-4 sm:px-6 font-semibold">19. 07.</td><td class="py-3.5 px-4 sm:px-6 font-bold text-[#0f2942]">Oostende (Medzinárodný)</td><td class="py-3.5 px-4 sm:px-6">Belgicko</td><td class="py-3.5 px-4 sm:px-6 text-right font-mono font-bold text-[#d97706]">1 250 km</td><td class="py-3.5 px-4 sm:px-6"><span class="px-2.5 py-1 rounded-lg bg-amber-100 text-[#d97706] text-xs font-bold">Dlhé trate</span></td></tr>
+                               <tr class="hover:bg-sky-50/60"><td class="py-3.5 px-4 sm:px-6 font-semibold">23. 08.</td><td class="py-3.5 px-4 sm:px-6 font-bold text-[#0f2942]">Žilina – Olomouc (Séria)</td><td class="py-3.5 px-4 sm:px-6">SK / ČR</td><td class="py-3.5 px-4 sm:px-6 text-right font-mono font-bold text-emerald-700">185 – 285 km</td><td class="py-3.5 px-4 sm:px-6"><span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">Mladé holuby</span></td></tr>
+                           </tbody>
+                       </table>
+                   </div>
+               </div>
+           </div>
+       </section>
+
+       <section id="vysledky" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+           <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+               <div>
+                   <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-100 text-[#d97706] text-xs sm:text-sm font-bold mb-2">
+                       <span class="w-2 h-2 rounded-full bg-[#d97706] animate-pulse"></span>
+                       Výsledkový servis OZ CHPH Sabinov
+                   </div>
+                   <h2 class="font-extrabold text-3xl sm:text-4xl text-[#0f2942]">Výsledky pretekov a majstrovstvá</h2>
+               </div>
+               <button onclick="exportResultsCSV()" class="self-start md:self-auto px-5 py-3 rounded-2xl bg-[#0f2942] hover:bg-[#163a5f] text-white text-sm font-bold flex items-center gap-2 transition-colors shadow-sm">
+                   <svg class="w-4 h-4 text-sky-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                   Stiahnuť výsledky (CSV)
+               </button>
+           </div>
+
+           <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm mb-6 space-y-5">
+               <div class="flex flex-wrap gap-2" id="results-tabs">
+                   <button onclick="switchResultsTab('stare')" data-tab="stare" class="res-tab-btn px-4 py-2.5 rounded-2xl text-sm font-bold bg-[#0284c7] text-white shadow-sm transition-all">Majstrovstvo OZ – Staré holuby</button>
+                   <button onclick="switchResultsTab('mlade')" data-tab="mlade" class="res-tab-btn px-4 py-2.5 rounded-2xl text-sm font-semibold bg-slate-100 text-[#0f2942] hover:bg-slate-200 transition-all">Majstrovstvo OZ – Mladé holuby</button>
+                   <button onclick="switchResultsTab('generalny')" data-tab="generalny" class="res-tab-btn px-4 py-2.5 rounded-2xl text-sm font-semibold bg-slate-100 text-[#0f2942] hover:bg-slate-200 transition-all">Generálny majster OZ</button>
+                   <button onclick="switchResultsTab('esa')" data-tab="esa" class="res-tab-btn px-4 py-2.5 rounded-2xl text-sm font-semibold bg-slate-100 text-[#0f2942] hover:bg-slate-200 transition-all">Najlepšie holuby sezóny (Ese)</button>
+               </div>
+
+               <div class="grid sm:grid-cols-3 gap-3 pt-2 border-t border-slate-100">
+                   <div class="relative">
+                       <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                       <input type="text" id="res-search" oninput="renderResultsTable()" placeholder="Hľadať chovateľa alebo krúžok..." class="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-[#f8fafc] border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0284c7]">
+                   </div>
+                   <select id="res-zo-filter" onchange="renderResultsTable()" aria-label="Filter podľa ZO" class="px-4 py-2.5 rounded-2xl bg-[#f8fafc] border border-slate-200 text-sm font-medium text-[#0f2942] focus:outline-none focus:ring-2 focus:ring-[#0284c7]">
+                       <option value="ALL">Všetky ZO (6 organizácií)</option>
+                       <option value="ZO Sabinov">ZO Sabinov</option>
+                       <option value="ZO Lipany">ZO Lipany</option>
+                       <option value="ZO Pečovská Nová Ves">ZO Pečovská Nová Ves</option>
+                       <option value="ZO Uzovce">ZO Uzovce</option>
+                       <option value="ZO Jakubovany">ZO Jakubovany</option>
+                       <option value="ZO Šarišské Michaľany">ZO Šarišské Michaľany</option>
+                   </select>
+                   <select id="res-sort" onchange="renderResultsTable()" aria-label="Triedenie výsledkov" class="px-4 py-2.5 rounded-2xl bg-[#f8fafc] border border-slate-200 text-sm font-medium text-[#0f2942] focus:outline-none focus:ring-2 focus:ring-[#0284c7]">
+                       <option value="points">Zoradiť: Najvyšší počet bodov</option>
+                       <option value="coef">Zoradiť: Najnižší koeficient</option>
+                   </select>
+               </div>
+           </div>
+
+           <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+               <div class="overflow-x-auto">
+                   <table class="w-full text-left border-collapse">
+                       <thead>
+                           <tr class="bg-[#0f2942] text-white text-xs sm:text-sm uppercase tracking-wider">
+                               <th class="py-4 px-4 sm:px-6 font-bold">Por.</th>
+                               <th class="py-4 px-4 sm:px-6 font-bold" id="col-main-header">Chovateľ</th>
+                               <th class="py-4 px-4 sm:px-6 font-bold">Základná organizácia</th>
+                               <th class="py-4 px-4 sm:px-6 font-bold text-right">Počet bodov</th>
+                               <th class="py-4 px-4 sm:px-6 font-bold text-right">Koeficient</th>
+                               <th class="py-4 px-4 sm:px-6 font-bold text-right">Najlepší výkon</th>
+                           </tr>
+                       </thead>
+                       <tbody id="results-tbody" class="divide-y divide-slate-100 text-sm sm:text-base"></tbody>
+                   </table>
+               </div>
+               <div id="results-empty" class="hidden p-8 text-center text-slate-500">Zadanému filtru nezodpovedá žiadny záznam.</div>
+           </div>
+       </section>
+
+       <section id="aktuality" class="py-16 sm:py-24 bg-slate-100/90 border-y border-slate-200">
+           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+               <div class="mb-10">
+                   <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#0284c7]">Oznamy výboru a dianie v OZ</span>
+                   <h2 class="font-extrabold text-3xl sm:text-4xl text-[#0f2942] mt-1">Aktuality OZ CHPH Sabinov</h2>
+               </div>
+               <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="news-grid"></div>
+           </div>
+       </section>
+
+       <section id="dokumenty" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+           <div class="max-w-3xl mb-10">
+               <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#0284c7]">Predpisy, smernice a formuláre</span>
+               <h2 class="font-extrabold text-3xl sm:text-4xl text-[#0f2942] mt-1">Dokumenty a tlačivá OZ</h2>
+               <p class="text-slate-700 mt-2 text-base sm:text-lg">Všetky dokumenty si môžete otvoriť v plnom náhľade a jedným kliknutím vytlačiť alebo uložiť ako PDF aj bez internetového pripojenia.</p>
+           </div>
+           <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="documents-grid"></div>
+       </section>
+
+       <section id="galeria" class="py-16 sm:py-24 bg-slate-100/90 border-y border-slate-200">
+           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+               <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10">
+                   <div>
+                       <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#0284c7]">Zo života chovateľov v regióne Šariš</span>
+                       <h2 class="font-extrabold text-3xl sm:text-4xl text-[#0f2942] mt-1">Galéria OZ CHPH Sabinov</h2>
+                   </div>
+                   <div class="flex flex-wrap gap-2">
+                       <button onclick="filterGallery('vsetko')" data-filter="vsetko" class="gal-btn px-4 py-2.5 rounded-2xl text-sm font-bold bg-[#0f2942] text-white">Všetko (6)</button>
+                       <button onclick="filterGallery('preteky')" data-filter="preteky" class="gal-btn px-4 py-2.5 rounded-2xl text-sm font-semibold bg-white text-[#0f2942] border border-slate-200 hover:bg-slate-50">Preteky</button>
+                       <button onclick="filterGallery('sampioni')" data-filter="sampioni" class="gal-btn px-4 py-2.5 rounded-2xl text-sm font-semibold bg-white text-[#0f2942] border border-slate-200 hover:bg-slate-50">Šampióni</button>
+                       <button onclick="filterGallery('vystavy')" data-filter="vystavy" class="gal-btn px-4 py-2.5 rounded-2xl text-sm font-semibold bg-white text-[#0f2942] border border-slate-200 hover:bg-slate-50">Výstavy a brigády</button>
+                   </div>
+               </div>
+               <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="gallery-grid"></div>
+           </div>
+       </section>
+
+       <section id="diskusia" class="py-16 sm:py-24 bg-[#0f2942] text-white sky-pattern">
+           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+               <div class="max-w-3xl mb-10">
+                   <span class="inline-block px-3.5 py-1 rounded-full bg-[#0284c7]/30 text-sky-200 text-xs sm:text-sm font-bold uppercase tracking-wider mb-3">Komunita chovateľov OZ Sabinov</span>
+                   <h2 class="font-extrabold text-3xl sm:text-4xl text-white">Diskusia chovateľov</h2>
+                   <p class="text-sky-100/90 mt-2 text-base sm:text-lg">Napíšte nám svoje podnety k novej webstránke, postrehy z tréningov alebo otázky k pretekovej sezóne. Príspevky sa ukladajú lokálne v prehliadači.</p>
+               </div>
+
+               <div class="grid lg:grid-cols-12 gap-8 items-start">
+                   <div class="lg:col-span-5 bg-[#163a5f] border border-sky-800/80 rounded-3xl p-6 sm:p-8 shadow-xl">
+                       <h3 class="font-bold text-xl text-white mb-1">Nový príspevok</h3>
+                       <p class="text-sm text-sky-200/80 mb-5">Zapojte sa do diskusie členov OZ CHPH Sabinov.</p>
+                       <form onsubmit="submitForumPost(event)" class="space-y-4">
+                           <div>
+                               <label for="forum-name" class="block text-sm font-semibold text-sky-100 mb-1">Meno a priezvisko *</label>
+                               <input type="text" id="forum-name" required placeholder="napr. Jozef Kováč" class="w-full px-4 py-3 rounded-2xl bg-[#091a2b] border border-sky-800 text-white text-base focus:outline-none focus:ring-2 focus:ring-[#0284c7]">
+                           </div>
+                           <div class="grid sm:grid-cols-2 gap-3">
+                               <div>
+                                   <label for="forum-zo" class="block text-sm font-semibold text-sky-100 mb-1">Základná organizácia</label>
+                                   <select id="forum-zo" class="w-full px-3.5 py-3 rounded-2xl bg-[#091a2b] border border-sky-800 text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0284c7]">
+                                       <option value="ZO Sabinov">ZO Sabinov</option>
+                                       <option value="ZO Lipany">ZO Lipany</option>
+                                       <option value="ZO Pečovská Nová Ves">ZO Pečovská Nová Ves</option>
+                                       <option value="ZO Uzovce">ZO Uzovce</option>
+                                       <option value="ZO Jakubovany">ZO Jakubovany</option>
+                                       <option value="ZO Šarišské Michaľany">ZO Šarišské Michaľany</option>
+                                       <option value="Priaznivec / Hosť">Priaznivec / Hosť</option>
+                                   </select>
+                               </div>
+                               <div>
+                                   <label for="forum-topic" class="block text-sm font-semibold text-sky-100 mb-1">Téma</label>
+                                   <select id="forum-topic" class="w-full px-3.5 py-3 rounded-2xl bg-[#091a2b] border border-sky-800 text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0284c7]">
+                                       <option value="Návrh k webstránke">Návrh k webstránke</option>
+                                       <option value="Preteková sezóna">Preteková sezóna</option>
+                                       <option value="Výstavy a brigády">Výstavy a brigády</option>
+                                       <option value="Chovateľská poradňa">Chovateľská poradňa</option>
+                                   </select>
+                               </div>
+                           </div>
+                           <div>
+                               <label for="forum-msg" class="block text-sm font-semibold text-sky-100 mb-1">Správa *</label>
+                               <textarea id="forum-msg" rows="4" required placeholder="Napíšte odkaz kolegom holubárom..." class="w-full px-4 py-3 rounded-2xl bg-[#091a2b] border border-sky-800 text-white text-base focus:outline-none focus:ring-2 focus:ring-[#0284c7]"></textarea>
+                           </div>
+                           <button type="submit" class="w-full py-3.5 rounded-2xl bg-[#0284c7] hover:bg-sky-500 text-white font-bold text-base transition-all shadow-lg shadow-sky-600/30">Pridať príspevok do diskusie</button>
+                       </form>
+                   </div>
+                   <div class="lg:col-span-7 space-y-4" id="forum-list"></div>
+               </div>
+           </div>
+       </section>
+
+       <section id="kontakty" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+           <div class="max-w-3xl mb-10">
+               <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#0284c7]">Vedenie združenia a stredisko košovania</span>
+               <h2 class="font-extrabold text-3xl sm:text-4xl text-[#0f2942] mt-1">Kontakty OZ CHPH Sabinov</h2>
+               <p class="text-slate-700 mt-2 text-base sm:text-lg">Radi privítame nových členov, mladých záujemcov o holubársky šport aj priaznivcov z celého regiónu Šariš.</p>
+           </div>
+
+           <div class="grid lg:grid-cols-12 gap-8">
+               <div class="lg:col-span-6 space-y-6">
+                   <div class="bg-[#0f2942] text-white rounded-3xl p-6 sm:p-8 shadow-xl">
+                       <h3 class="font-bold text-xl text-sky-300 mb-4">Výbor OZ CHPH Sabinov</h3>
+                       <div class="grid sm:grid-cols-2 gap-3.5">
+                           <div class="p-4 rounded-2xl bg-[#163a5f] border border-sky-800/70">
+                               <span class="text-xs font-bold uppercase text-[#fbbf24]">Predseda OZ</span>
+                               <p class="font-bold text-base text-white mt-0.5">Ing. Marek Kováč</p>
+                               <p class="text-xs text-sky-200 mt-1">ZO Sabinov • Tel.: 0905 412 810</p>
+                           </div>
+                           <div class="p-4 rounded-2xl bg-[#163a5f] border border-sky-800/70">
+                               <span class="text-xs font-bold uppercase text-sky-300">Tajomník OZ</span>
+                               <p class="font-bold text-base text-white mt-0.5">Ján Hriňák</p>
+                               <p class="text-xs text-sky-200 mt-1">ZO Lipany • Tel.: 0907 624 195</p>
+                           </div>
+                           <div class="p-4 rounded-2xl bg-[#163a5f] border border-sky-800/70">
+                               <span class="text-xs font-bold uppercase text-sky-300">Výcvikár / Pretek. komisia</span>
+                               <p class="font-bold text-base text-white mt-0.5">Peter Dzurilla</p>
+                               <p class="text-xs text-sky-200 mt-1">ZO Šarišské Michaľany</p>
+                           </div>
+                           <div class="p-4 rounded-2xl bg-[#163a5f] border border-sky-800/70">
+                               <span class="text-xs font-bold uppercase text-sky-300">Pokladník OZ</span>
+                               <p class="font-bold text-base text-white mt-0.5">Miroslav Šoltés</p>
+                               <p class="text-xs text-sky-200 mt-1">ZO Pečovská Nová Ves</p>
+                           </div>
+                       </div>
+                   </div>
+
+                   <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-3">
+                       <h3 class="font-bold text-xl text-[#0f2942]">Adresa strediska košovania</h3>
+                       <p class="text-slate-700"><strong>OZ CHPH Sabinov – Zberné stredisko a klubovňa</strong></p>
+                       <p class="text-slate-600">083 01 Sabinov, Okres Sabinov, Región Šariš</p>
+                       <p class="text-slate-600"><strong>Web:</strong> ozchph-sabinov.sk • <strong>E-mail:</strong> info@ozchph-sabinov.sk</p>
+                   </div>
+               </div>
+
+               <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                   <span class="inline-block px-3 py-1 rounded-full bg-[#0284c7]/15 text-[#0284c7] text-xs font-bold mb-2">Napíšte nám</span>
+                   <h3 class="font-extrabold text-2xl text-[#0f2942] mb-2">Kontaktný formulár pre záujemcov</h3>
+                   <p class="text-slate-600 text-sm sm:text-base mb-5">Máte záujem začať s chovom poštových holubov alebo sa pridať do niektorej zo 6 základných organizácií? Pošlite nám správu.</p>
+                   <form onsubmit="submitContactForm(event)" class="space-y-4">
+                       <div class="grid sm:grid-cols-2 gap-4">
+                           <div>
+                               <label for="c-name" class="block text-sm font-semibold text-[#0f2942] mb-1">Meno a priezvisko *</label>
+                               <input type="text" id="c-name" required placeholder="Vaše meno" class="w-full px-4 py-3 rounded-2xl bg-[#f8fafc] border border-slate-200 text-base focus:outline-none focus:ring-2 focus:ring-[#0284c7]">
+                           </div>
+                           <div>
+                               <label for="c-city" class="block text-sm font-semibold text-[#0f2942] mb-1">Obec / Mesto *</label>
+                               <input type="text" id="c-city" required placeholder="napr. Sabinov, Lipany..." class="w-full px-4 py-3 rounded-2xl bg-[#f8fafc] border border-slate-200 text-base focus:outline-none focus:ring-2 focus:ring-[#0284c7]">
+                           </div>
+                       </div>
+                       <div>
+                           <label for="c-email" class="block text-sm font-semibold text-[#0f2942] mb-1">E-mail alebo telefón *</label>
+                           <input type="text" id="c-email" required placeholder="vas@email.sk alebo 09xx xxx xxx" class="w-full px-4 py-3 rounded-2xl bg-[#f8fafc] border border-slate-200 text-base focus:outline-none focus:ring-2 focus:ring-[#0284c7]">
+                       </div>
+                       <div>
+                           <label for="c-text" class="block text-sm font-semibold text-[#0f2942] mb-1">Vaša správa *</label>
+                           <textarea id="c-text" rows="4" required placeholder="Napíšte otázku pre výbor OZ CHPH Sabinov..." class="w-full px-4 py-3 rounded-2xl bg-[#f8fafc] border border-slate-200 text-base focus:outline-none focus:ring-2 focus:ring-[#0284c7]"></textarea>
+                       </div>
+                       <button type="submit" class="px-7 py-3.5 rounded-2xl bg-[#0284c7] hover:bg-sky-500 text-white font-bold text-base transition-all shadow-lg shadow-sky-600/25">Odoslať správu výboru OZ →</button>
+                   </form>
+               </div>
+           </div>
+       </section>
+   </main>
+
+   <div id="modal-backdrop" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#091a2b]/80 backdrop-blur-sm" onclick="handleBackdropClick(event)">
+       <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 relative">
+           <button onclick="closeModal()" class="sticky top-4 float-right mr-4 mt-4 w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 text-[#0f2942] flex items-center justify-center font-bold text-lg transition-colors z-10" aria-label="Zavrieť">✕</button>
+           <div id="modal-body" class="p-6 sm:p-8 clear-both"></div>
+       </div>
+   </div>
+
+   <footer class="bg-[#091a2b] text-sky-100/75 border-t border-sky-950">
+       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+           <div class="grid md:grid-cols-12 gap-8 pb-8 border-b border-sky-900/50">
+               <div class="md:col-span-5 space-y-3">
+                   <div class="flex items-center gap-3">
+                       <div class="w-10 h-10 rounded-xl bg-[#0284c7] flex items-center justify-center text-white font-extrabold">OZ</div>
+                       <span class="font-extrabold text-white text-xl">OZ CHPH Sabinov</span>
+                   </div>
+                   <p class="text-sm text-sky-100/70 leading-relaxed max-w-sm">Oblastné združenie chovateľov poštových holubov Sabinov • Založené 1996, obnovené 2009 • 125 členov v 6 základných organizáciách regiónu Šariš.</p>
+               </div>
+               <div class="md:col-span-4">
+                   <h4 class="font-bold text-white text-xs uppercase tracking-wider mb-3">Rýchla navigácia</h4>
+                   <div class="grid grid-cols-2 gap-2 text-sm">
+                       <a href="#domov" class="hover:text-sky-300">Domov</a>
+                       <a href="#historia" class="hover:text-sky-300">História a ZO</a>
+                       <a href="#trate" class="hover:text-sky-300">Pretekový plán</a>
+                       <a href="#vysledky" class="hover:text-sky-300">Výsledky</a>
+                       <a href="#aktuality" class="hover:text-sky-300">Aktuality</a>
+                       <a href="#dokumenty" class="hover:text-sky-300">Dokumenty</a>
+                       <a href="#galeria" class="hover:text-sky-300">Galéria</a>
+                       <a href="#diskusia" class="hover:text-sky-300">Diskusia</a>
+                   </div>
+               </div>
+               <div class="md:col-span-3 space-y-2">
+                   <h4 class="font-bold text-white text-xs uppercase tracking-wider mb-3">Zväzové odkazy</h4>
+                   <ul class="space-y-1.5 text-sm">
+                       <li><a href="https://www.postoveholuby.sk" target="_blank" rel="noopener noreferrer" class="hover:text-[#fbbf24]">SZ CHPH (postoveholuby.sk) ↗</a></li>
+                       <li><a href="https://www.mypigeons.eu" target="_blank" rel="noopener noreferrer" class="hover:text-[#fbbf24]">MyPigeons výsledky ↗</a></li>
+                       <li><a href="https://www.pigeonsfci.org" target="_blank" rel="noopener noreferrer" class="hover:text-[#fbbf24]">Medzinárodná federácia FCI ↗</a></li>
+                   </ul>
+               </div>
+           </div>
+           <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-sky-200/50">
+               <p>© 2026 OZ CHPH Sabinov (ozchph-sabinov.sk). Všetky práva vyhradené.</p>
+               <p>Pripravené pre online hosting aj offline prehliadanie.</p>
+           </div>
+       </div>
+   </footer>
+
+   <script>
+       const zoOrganizations = [
+           { id: 1, code: "ZO-01", name: "ZO Sabinov", members: 32, kosovanie: "Zberné stredisko Sabinov", chair: "Ing. Marek Kováč (0905 412 810)", focus: "Najpočetnejšia organizácia v okrese a hlavné košovacie stredisko OZ CHPH Sabinov." },
+           { id: 2, code: "ZO-02", name: "ZO Lipany", members: 24, kosovanie: "Klubovňa Lipany", chair: "Ján Hriňák (0907 624 195)", focus: "Silná členská základňa z hornej Torysy s pravidelnými úspechmi na oblastných aj celoštátnych výstavách." },
+           { id: 3, code: "ZO-03", name: "ZO Pečovská Nová Ves", members: 18, kosovanie: "Košovacie miesto Pečovská Nová Ves", chair: "Miroslav Šoltés", focus: "Dlhoročná športová a brigádnická činnosť zameraná na podporu mladých záujemcov o chov." },
+           { id: 4, code: "ZO-04", name: "ZO Uzovce", members: 16, kosovanie: "Stredisko Sabinov / Uzovce", chair: "Jozef Varga", focus: "Aktívne zapojenie do oblastných aj medzinárodných dlhých tratí s výbornými koeficientmi." },
+           { id: 5, code: "ZO-05", name: "ZO Jakubovany", members: 15, kosovanie: "Klubovňa Jakubovany", chair: "Stanislav Seman", focus: "Chovatelia s dôrazom na odovzdávanie holubárskej tradície otcov a dedov mladšej generácii." },
+           { id: 6, code: "ZO-06", name: "ZO Šarišské Michaľany", members: 20, kosovanie: "Stredisko Šarišské Michaľany", chair: "Peter Dzurilla", focus: "Tradičná organizácia s poprednými umiestneniami v kategórii starých aj mladých holubov." }
+       ];
+
+       const routePoints = {
+           kolin: { name: "Kolín (Česká republika)", distance: "490 km", azimuth: "284° (ZSZ)", category: "Staré holuby – Stredná trať", coords: "50°01′41″S 15°12′02″V", desc: "Klasická česká stredná trať v Polabí s prehľadným terénom pre hromadné vypúšťanie prepravníka OZ Sabinov." },
+           chomutov: { name: "Chomutov (Česká republika)", distance: "570 km", azimuth: "287° (ZSZ)", category: "Staré holuby – Náročná stredná trať", coords: "50°27′38″S 13°25′04″V", desc: "Vypúšťacie miesto na úpätí Krušných hôr, ktoré preverí orientačné schopnosti a vytrvalosť pretekárov." },
+           drazdany: { name: "Drážďany (Nemecko)", distance: "620 km", azimuth: "291° (ZSZ)", category: "Dlhé trate", coords: "51°03′00″S 13°44′00″V", desc: "Prvá nemecká dlhá trať sezóny s preletom cez severné Čechy a Moravu do regiónu Šariš." },
+           cheb: { name: "Cheb (Česká republika)", distance: "640 km", azimuth: "282° (ZSZ)", category: "Dlhé trate", coords: "50°04′47″S 12°22′26″V", desc: "Tradičná západná trať na hraniciach Čiech a Nemecka pre skúsené viacročné holuby." },
+           magdeburg: { name: "Magdeburg (Nemecko)", distance: "760 km", azimuth: "296° (SZ)", category: "Dlhé trate – Majstrovský pretek", coords: "52°07′53″S 11°37′39″V", desc: "Kráľovská nemecká trať OZ CHPH Sabinov rozhodujúca o titule Generálneho majstra združenia." },
+           oostende: { name: "Oostende (Belgicko)", distance: "1 250 km", azimuth: "289° (ZSZ)", category: "Medzinárodný maratón", coords: "51°13′48″S 02°55′12″V", desc: "Prestížny medzinárodný pretek od pobrežia Severného mora až na východné Slovensko." }
+       };
+
+       const standingsData = {
+           stare: [
+               { rank: 1, name: "Ing. Marek Kováč", zo: "ZO Sabinov", points: 1486.40, coef: 42.15, best: "1 412 m/min" },
+               { rank: 2, name: "Ján Hriňák & syn", zo: "ZO Lipany", points: 1471.90, coef: 48.60, best: "1 405 m/min" },
+               { rank: 3, name: "Peter Dzurilla", zo: "ZO Šarišské Michaľany", points: 1454.25, coef: 53.80, best: "1 398 m/min" },
+               { rank: 4, name: "Miroslav Šoltés", zo: "ZO Pečovská Nová Ves", points: 1439.10, coef: 61.20, best: "1 389 m/min" },
+               { rank: 5, name: "Jozef Varga", zo: "ZO Uzovce", points: 1425.75, coef: 66.10, best: "1 384 m/min" },
+               { rank: 6, name: "Stanislav Seman", zo: "ZO Jakubovany", points: 1411.30, coef: 72.45, best: "1 376 m/min" },
+               { rank: 7, name: "Ladislav Lukáč", zo: "ZO Lipany", points: 1395.00, coef: 81.90, best: "1 366 m/min" },
+               { rank: 8, name: "Pavol Baláž", zo: "ZO Sabinov", points: 1382.40, coef: 88.35, best: "1 359 m/min" }
+           ],
+           mlade: [
+               { rank: 1, name: "Jozef Varga", zo: "ZO Uzovce", points: 988.60, coef: 31.40, best: "1 468 m/min" },
+               { rank: 2, name: "Ján Hriňák & syn", zo: "ZO Lipany", points: 979.20, coef: 36.85, best: "1 461 m/min" },
+               { rank: 3, name: "Pavol Baláž", zo: "ZO Sabinov", points: 968.75, coef: 42.10, best: "1 454 m/min" },
+               { rank: 4, name: "Ing. Marek Kováč", zo: "ZO Sabinov", points: 960.15, coef: 47.90, best: "1 447 m/min" },
+               { rank: 5, name: "Peter Dzurilla", zo: "ZO Šarišské Michaľany", points: 951.40, coef: 54.25, best: "1 439 m/min" },
+               { rank: 6, name: "Stanislav Seman", zo: "ZO Jakubovany", points: 943.80, coef: 59.70, best: "1 432 m/min" }
+           ],
+           generalny: [
+               { rank: 1, name: "Ján Hriňák & syn", zo: "ZO Lipany", points: 2451.10, coef: 85.45, best: "1 461 m/min" },
+               { rank: 2, name: "Ing. Marek Kováč", zo: "ZO Sabinov", points: 2446.55, coef: 90.05, best: "1 447 m/min" },
+               { rank: 3, name: "Jozef Varga", zo: "ZO Uzovce", points: 2414.35, coef: 97.50, best: "1 468 m/min" },
+               { rank: 4, name: "Peter Dzurilla", zo: "ZO Šarišské Michaľany", points: 2405.65, coef: 108.05, best: "1 439 m/min" },
+               { rank: 5, name: "Miroslav Šoltés", zo: "ZO Pečovská Nová Ves", points: 2381.20, coef: 122.00, best: "1 431 m/min" },
+               { rank: 6, name: "Stanislav Seman", zo: "ZO Jakubovany", points: 2355.10, coef: 132.15, best: "1 432 m/min" }
+           ],
+           esa: [
+               { rank: 1, name: "SK-24-02104-118 H (Ing. M. Kováč)", zo: "ZO Sabinov", points: 694.20, coef: 11.40, best: "1. cena Kolín 490 km" },
+               { rank: 2, name: "SK-23-02104-409 Ha (J. Hriňák)", zo: "ZO Lipany", points: 688.50, coef: 14.85, best: "1. cena Magdeburg 760 km" },
+               { rank: 3, name: "SK-24-02104-772 H (P. Dzurilla)", zo: "ZO Šarišské Michaľany", points: 679.10, coef: 19.20, best: "2. cena Chomutov 570 km" },
+               { rank: 4, name: "SK-25-02104-054 Ha (J. Varga)", zo: "ZO Uzovce", points: 671.40, coef: 22.65, best: "1. cena Olomouc 285 km" },
+               { rank: 5, name: "SK-23-02104-831 H (M. Šoltés)", zo: "ZO Pečovská Nová Ves", points: 662.80, coef: 27.90, best: "3. cena Drážďany 620 km" }
+           ]
+       };
+
+       const newsList = [
+           { id: 1, date: "Aktuálne", category: "Preteková sezóna", title: "Príprava na pretekársku sezónu a veterinárne potvrdenia", summary: "Pokyny k povinnej vakcinácii proti paramyxoviróze a odovzdaniu zoznamov nasadzovaných holubov.", fullText: "Vážení chovatelia, pred zahájením nácvikových a majstrovských pretekov pripomíname povinnosť predložiť potvrdenie od veterinárneho lekára o vakcinácii všetkých pretekajúcich holubov proti paramyxoviróze (PMV-1). Potvrdenie spolu so zoznamom čipovaných holubov odovzdajte predsedovi svojej základnej organizácie najneskôr 14 dní pred prvým košovaním." },
+           { id: 2, date: "Sezóna 2026", category: "Košovanie", title: "Harmonogram nakladania a košovania v jednotlivých strediskách", summary: "Časový rozpis príjmu holubov do prepravníka v Sabinove, Lipanoch a Šarišských Michaľanoch.", fullText: "Aby sme predišli zbytočnému čakaniu a zabezpečili pokojné nakladanie holubov do prepravných boxov, košovanie bude prebiehať podľa presného časového harmonogramu: 17:30 – ZO Jakubovany a ZO Uzovce, 18:15 – ZO Pečovská Nová Ves a ZO Lipany, 19:00 – ZO Šarišské Michaľany a ZO Sabinov. Prosíme všetkých členov o dodržanie stanovených časov." },
+           { id: 3, date: "Výstava OZ", category: "Výstavy", title: "Pozvánka na Oblastnú výstavu poštových holubov OZ Sabinov", summary: "Slávnostná prehliadka najlepších pretekárov a odovzdanie pohárov víťazom jednotlivých kategórií.", fullText: "Výbor OZ CHPH Sabinov srdečne pozýva všetkých 125 členov, ich rodiny aj širokú verejnosť na tradičnú Oblastnú výstavu poštových holubov v Sabinove. Súčasťou programu bude bodovanie vystavených holubov posudzovateľmi SZ CHPH, vyhlásenie výsledkov majstrovstiev starých a mladých holubov a slávnostné odovzdanie pohárov Generálnemu majstrovi OZ." },
+           { id: 4, date: "Brigáda", category: "Klubovňa", title: "Brigáda pri úprave klubovne a prepravnej techniky", summary: "Spoločné skrášľovanie okolia zberného strediska a kontrola napájacieho systému prepravníka.", fullText: "Ďakujeme všetkým členom zo všetkých 6 základných organizácií, ktorí sa zúčastnili jarnej brigády v areáli našej klubovne v Sabinove. Vyčistili a vydezinfikovali sme prepravné koše, skontrolovali napájačky a upravili okolitý areál, aby bol dôstojným zázemím pre naše združenie." },
+           { id: 5, date: "Reprezentácia", category: "Úspechy SZ CHPH", title: "Úspechy chovateľov OZ Sabinov v celoslovenskom hodnotení SZ CHPH", summary: "Výborné výsledky našich holubov v silnej konkurencii slovenských oblastných združení.", fullText: "Chovatelia z OZ CHPH Sabinov opäť potvrdili vysokú kvalitu svojich chovov aj na celoštátnej úrovni v rámci Slovenského zväzu chovateľov poštových holubov. Naše holuby sa presadili najmä na stredných a dlhých tratiach s vysokou úspešnosťou doletov aj v náročnom protivietre." },
+           { id: 6, date: "Mládež", category: "Tradícia Šariša", title: "Nábor nových členov a podpora mladých chovateľov v regióne Šariš", summary: "Ako začať s chovom poštových holubov a získať prvé mladé holuby od skúsených chovateľov OZ.", fullText: "Chceme zachovať odkaz našich otcov a dedov pre deti a mládež v okrese Sabinov. Každému mladému záujemcovi do 18 rokov ponúkajú členovia OZ CHPH Sabinov bezplatné darovanie kvalitných mláďat na založenie vlastného chovu, odborné poradenstvo pri stavbe holubníka a zľavnené členské príspevky." }
+       ];
+
+       const documentsData = [
+           {
+               title: "Pretekársky poriadok OZ CHPH Sabinov",
+               badge: "Organizačný predpis",
+               desc: "Pravidlá bodovania, výpočtu koeficientov, nasadzovania holubov a vyhodnocovania majstrovstiev OZ.",
+               content: "PRETEKÁRSKY PORIADOK OZ CHPH SABINOV\n\n1. ZÁKLADNÉ USTANOVENIA\nPreteky OZ CHPH Sabinov sa riadia Pretekárskym poriadkom Slovenského zväzu chovateľov poštových holubov (SZ CHPH) a týmto oblastným poriadkom.\n\n2. KATEGÓRIE MAJSTROVSTIEV\n- Majstrovstvo OZ – Staré holuby (započítava sa 5 prvých doletených holubov z nahlásenej série)\n- Majstrovstvo OZ – Mladé holuby\n- Generálny majster OZ (súčet bodov zo všetkých majstrovských pretekov sezóny)\n- Najlepšie holuby sezóny (Ese – kategória šport a štandard)\n\n3. ELEKTRONICKÉ KONŠTATOVANIE\nKaždý chovateľ je povinný predložiť overený výpis z elektronického konštatovacieho systému do 90 minút po ukončení preteku."
+           },
+           {
+               title: "Veterinárne pokyny a vakcinácia",
+               badge: "Veterinárny predpis",
+               desc: "Povinné očkovanie proti paramyxoviróze, hygiena prepravných košov a zdravotný dohľad.",
+               content: "VETERINÁRNE POKYNY PRED PRETEKOVOU SEZÓNOU\n\n1. POVINNÁ VAKCINÁCIA\nVšetky holuby nasadzované do nácvikových aj majstrovských pretekov OZ CHPH Sabinov musia byť riadne vakcinované proti paramyxoviróze holubov (PMV-1) schválenou vakcínou.\n\n2. POTVRDENIE O VAKCINÁCII\nChovateľ odovzdá originál veterinárneho potvrdenia s pečiatkou a podpisom veterinárneho lekára predsedovi svojej ZO.\n\n3. ZDRAVOTNÝ STAV PRI KOŠOVANÍ\nKošovacia komisia je oprávnená vylúčiť z prepravy jedince javiace príznaky ochorenia alebo napadnutia vonkajšími parazitmi."
+           },
+           {
+               title: "Prihláška nového člena do ZO / OZ",
+               badge: "Tlačivo",
+               desc: "Formulár žiadosti o prijatie za člena základnej organizácie v rámci OZ CHPH Sabinov.",
+               content: "PRIHLÁŠKA ZA ČLENA OZ CHPH SABINOV (SZ CHPH)\n\nMeno a priezvisko: ......................................................\nDátum narodenia: ........................................................\nAdresa trvalého bydliska (obec, PSČ): ...................................\nZemepisné súradnice holubníka (GPS): ....................................\nZákladná organizácia (ZO): ..............................................\nTelefón / E-mail: ........................................................\n\nVyhlasujem, že budem dodržiavať stanovy SZ CHPH, pretekársky poriadok a veterinárne pokyny.\n\nPodpis žiadateľa: .........................   Dátum: ...................."
+           }
+       ];
+
+       const galleryItems = [
+           { id: 1, cat: "preteky", title: "Košovanie v zbernom stredisku Sabinov", subtitle: "Príprava prepravníka pred víkendovým pretekom", tag: "Preteky", note: "Doplňte vlastnú fotku (napr. foto/kosovanie.jpg) v kóde stránky." },
+           { id: 2, cat: "sampioni", title: "Víťazné holuby sezóny – kategória Ese", subtitle: "Špičkové jedince z našich 6 základných organizácií", tag: "Šampióni", note: "Doplňte vlastnú fotku šampióna." },
+           { id: 3, cat: "vystavy", title: "Oblastná výstava poštových holubov Sabinov", subtitle: "Stretnutie chovateľov, rodín a priaznivcov", tag: "Výstavy a brigády", note: "Doplňte vlastnú fotku z výstavy." },
+           { id: 4, cat: "preteky", title: "Ranný štart z trate Kolín (490 km)", subtitle: "Spoločný let smerom na východné Slovensko", tag: "Preteky", note: "Doplňte vlastnú fotku z vypúšťania." },
+           { id: 5, cat: "sampioni", title: "Kontrola krúžkov a kondície pred sezónou", subtitle: "Veterinárna a chovateľská starostlivosť", tag: "Šampióni", note: "Doplňte vlastnú fotku z holubníka." },
+           { id: 6, cat: "vystavy", title: "Jarná brigáda v klubovni OZ", subtitle: "Úprava areálu a kontrola napájacieho systému", tag: "Výstavy a brigády", note: "Doplňte vlastnú fotku z brigády." }
+       ];
+
+       const defaultForumPosts = [
+           { id: 1, author: "Ing. Marek Kováč", zo: "ZO Sabinov", topic: "Návrh k webstránke", time: "Pred 2 dňami", text: "Kolegovia, stránka je prehľadná aj na mobile. Po každom preteku sem budeme dopĺňať oficiálne výsledky a PDF/CSV podklady." },
+           { id: 2, author: "Ján Hriňák", zo: "ZO Lipany", topic: "Preteková sezóna", time: "Pred 1 dňom", text: "Pripomínam predsedom ZO odovzdať potvrdenia o vakcinácii PMV-1 včas pred prvým košovaním." }
+       ];
+
+       let activeResultsTab = "stare";
+       let activeGalleryFilter = "vsetko";
+
+       function escapeHtml(str) {
+           return String(str)
+               .replace(/&/g, "&amp;")
+               .replace(/</g, "&lt;")
+               .replace(/>/g, "&gt;")
+               .replace(/"/g, "&quot;")
+               .replace(/'/g, "&#39;");
+       }
+
+       function showToast(message) {
+           const box = document.getElementById("toast-box");
+           const el = document.createElement("div");
+           el.className = "px-4 py-3 rounded-2xl bg-[#0f2942] text-white text-sm font-semibold shadow-xl border border-sky-500/40";
+           el.textContent = message;
+           box.appendChild(el);
+           setTimeout(() => { el.remove(); }, 3400);
+       }
+
+       function toggleMobileMenu() {
+           const menu = document.getElementById("mobile-menu");
+           const openIcon = document.getElementById("menu-icon-open");
+           const closeIcon = document.getElementById("menu-icon-close");
+           menu.classList.toggle("hidden");
+           openIcon.classList.toggle("hidden");
+           closeIcon.classList.toggle("hidden");
+       }
+
+       function closeMobileMenu() {
+           document.getElementById("mobile-menu").classList.add("hidden");
+           document.getElementById("menu-icon-open").classList.remove("hidden");
+           document.getElementById("menu-icon-close").classList.add("hidden");
+       }
+
+       function openModal(html) {
+           document.getElementById("modal-body").innerHTML = html;
+           const backdrop = document.getElementById("modal-backdrop");
+           backdrop.classList.remove("hidden");
+           backdrop.classList.add("flex");
+       }
+
+       function closeModal() {
+           const backdrop = document.getElementById("modal-backdrop");
+           backdrop.classList.add("hidden");
+           backdrop.classList.remove("flex");
+       }
+
+       function handleBackdropClick(e) {
+           if (e.target.id === "modal-backdrop") closeModal();
+       }
+
+       function renderZO() {
+           const grid = document.getElementById("zo-grid");
+           grid.innerHTML = zoOrganizations.map(zo => `
+               <button type="button" onclick="openZOModal(${zo.id})" class="text-left p-5 rounded-2xl bg-[#f8fafc] hover:bg-sky-50/70 border border-slate-200 hover:border-[#0284c7] transition-all group">
+                   <div class="flex items-center justify-between gap-2 mb-2">
+                       <span class="text-xs font-extrabold uppercase tracking-wider text-[#0284c7]">${escapeHtml(zo.code)}</span>
+                       <span class="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-xs font-bold text-[#0f2942]">${zo.members} členov</span>
+                   </div>
+                   <h4 class="font-extrabold text-lg text-[#0f2942] group-hover:text-[#0284c7] transition-colors">${escapeHtml(zo.name)}</h4>
+                   <p class="text-xs text-slate-500 mt-1">${escapeHtml(zo.kosovanie)}</p>
+               </button>
+           `).join("");
+       }
+
+       function openZOModal(id) {
+           const zo = zoOrganizations.find(x => x.id === id);
+           if (!zo) return;
+           openModal(`
+               <span class="inline-block px-3 py-1 rounded-full bg-sky-100 text-[#0284c7] text-xs font-bold mb-2">${escapeHtml(zo.code)} • ${zo.members} členov</span>
+               <h3 class="font-extrabold text-2xl text-[#0f2942] mb-4">${escapeHtml(zo.name)}</h3>
+               <div class="space-y-3 text-slate-700">
+                   <p><strong>Miesto košovania:</strong> ${escapeHtml(zo.kosovanie)}</p>
+                   <p><strong>Kontakt / Predseda:</strong> ${escapeHtml(zo.chair)}</p>
+                   <p class="leading-relaxed">${escapeHtml(zo.focus)}</p>
+               </div>
+           `);
+       }
+
+       function selectRoutePoint(key) {
+           const pt = routePoints[key] || routePoints.kolin;
+           document.getElementById("route-detail-card").innerHTML = `
+               <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-[#d97706] text-xs font-bold mb-2">${escapeHtml(pt.category)}</span>
+               <h3 class="font-extrabold text-2xl text-[#0f2942] mb-3">${escapeHtml(pt.name)}</h3>
+               <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-4">${escapeHtml(pt.desc)}</p>
+               <div class="grid grid-cols-2 gap-3 text-sm">
+                   <div class="p-3 rounded-2xl bg-[#f8fafc] border border-slate-200"><span class="block text-xs text-slate-500">Vzdialenosť</span><strong class="text-[#0f2942] font-mono">${escapeHtml(pt.distance)}</strong></div>
+                   <div class="p-3 rounded-2xl bg-[#f8fafc] border border-slate-200"><span class="block text-xs text-slate-500">Azimut</span><strong class="text-[#0f2942]">${escapeHtml(pt.azimuth)}</strong></div>
+                   <div class="col-span-2 p-3 rounded-2xl bg-[#f8fafc] border border-slate-200"><span class="block text-xs text-slate-500">Súradnice</span><strong class="text-[#0f2942] font-mono">${escapeHtml(pt.coords)}</strong></div>
+               </div>
+           `;
+       }
+
+       function switchResultsTab(tab) {
+           activeResultsTab = tab;
+           document.querySelectorAll(".res-tab-btn").forEach(btn => {
+               const isActive = btn.dataset.tab === tab;
+               btn.className = isActive
+                   ? "res-tab-btn px-4 py-2.5 rounded-2xl text-sm font-bold bg-[#0284c7] text-white shadow-sm transition-all"
+                   : "res-tab-btn px-4 py-2.5 rounded-2xl text-sm font-semibold bg-slate-100 text-[#0f2942] hover:bg-slate-200 transition-all";
+           });
+           document.getElementById("col-main-header").textContent = tab === "esa" ? "Holub / Chovateľ" : "Chovateľ";
+           renderResultsTable();
+       }
+
+       function getFilteredResults() {
+           const q = document.getElementById("res-search").value.trim().toLowerCase();
+           const zo = document.getElementById("res-zo-filter").value;
+           const sort = document.getElementById("res-sort").value;
+           let rows = (standingsData[activeResultsTab] || []).filter(r => {
+               const matchesZo = zo === "ALL" || r.zo === zo;
+               const matchesQ = !q || r.name.toLowerCase().includes(q) || r.zo.toLowerCase().includes(q);
+               return matchesZo && matchesQ;
+           });
+           rows = [...rows].sort((a, b) => sort === "coef" ? a.coef - b.coef : b.points - a.points);
+           return rows;
+       }
+
+       function renderResultsTable() {
+           const rows = getFilteredResults();
+           const tbody = document.getElementById("results-tbody");
+           const empty = document.getElementById("results-empty");
+           if (!rows.length) {
+               tbody.innerHTML = "";
+               empty.classList.remove("hidden");
+               return;
+           }
+           empty.classList.add("hidden");
+           tbody.innerHTML = rows.map((r, i) => `
+               <tr class="hover:bg-sky-50/60">
+                   <td class="py-3.5 px-4 sm:px-6 font-extrabold text-[#0f2942]">${i + 1}.</td>
+                   <td class="py-3.5 px-4 sm:px-6 font-bold text-[#0f2942]">${escapeHtml(r.name)}</td>
+                   <td class="py-3.5 px-4 sm:px-6 text-slate-600">${escapeHtml(r.zo)}</td>
+                   <td class="py-3.5 px-4 sm:px-6 text-right font-mono font-bold text-[#0284c7]">${r.points.toFixed(2)}</td>
+                   <td class="py-3.5 px-4 sm:px-6 text-right font-mono text-slate-700">${r.coef.toFixed(2)}</td>
+                   <td class="py-3.5 px-4 sm:px-6 text-right text-slate-700">${escapeHtml(r.best)}</td>
+               </tr>
+           `).join("");
+       }
+
+       function exportResultsCSV() {
+           const rows = getFilteredResults();
+           const header = ["Poradie", "Chovatel", "ZO", "Body", "Koeficient", "Najlepsi vykon"];
+           const csv = [header.join(";"), ...rows.map((r, i) => [i + 1, r.name, r.zo, r.points.toFixed(2), r.coef.toFixed(2), r.best].join(";"))].join("\n");
+           const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+           const url = URL.createObjectURL(blob);
+           const a = document.createElement("a");
+           a.href = url;
+           a.download = `oz-sabinov-vysledky-${activeResultsTab}.csv`;
+           a.click();
+           URL.revokeObjectURL(url);
+           showToast("CSV výsledky boli stiahnuté.");
+       }
+
+       function renderNews() {
+           document.getElementById("news-grid").innerHTML = newsList.map(item => `
+               <article class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+                   <div>
+                       <div class="flex items-center justify-between gap-2 mb-3">
+                           <span class="px-3 py-1 rounded-full bg-sky-100 text-[#0284c7] text-xs font-bold">${escapeHtml(item.category)}</span>
+                           <span class="text-xs font-semibold text-slate-500">${escapeHtml(item.date)}</span>
+                       </div>
+                       <h3 class="font-extrabold text-xl text-[#0f2942] mb-2">${escapeHtml(item.title)}</h3>
+                       <p class="text-slate-600 text-sm sm:text-base leading-relaxed">${escapeHtml(item.summary)}</p>
+                   </div>
+                   <button type="button" onclick="openNewsModal(${item.id})" class="mt-5 self-start text-sm font-bold text-[#0284c7] hover:text-sky-700">Čítať celý oznam →</button>
+               </article>
+           `).join("");
+       }
+
+       function openNewsModal(id) {
+           const item = newsList.find(n => n.id === id);
+           if (!item) return;
+           openModal(`
+               <span class="inline-block px-3 py-1 rounded-full bg-sky-100 text-[#0284c7] text-xs font-bold mb-2">${escapeHtml(item.category)} • ${escapeHtml(item.date)}</span>
+               <h3 class="font-extrabold text-2xl text-[#0f2942] mb-4">${escapeHtml(item.title)}</h3>
+               <p class="text-slate-700 leading-relaxed whitespace-pre-line">${escapeHtml(item.fullText)}</p>
+           `);
+       }
+
+       function renderDocuments() {
+           document.getElementById("documents-grid").innerHTML = documentsData.map((doc, idx) => `
+               <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+                   <div>
+                       <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-[#d97706] text-xs font-bold mb-3">${escapeHtml(doc.badge)}</span>
+                       <h3 class="font-extrabold text-xl text-[#0f2942] mb-2">${escapeHtml(doc.title)}</h3>
+                       <p class="text-slate-600 text-sm sm:text-base leading-relaxed">${escapeHtml(doc.desc)}</p>
+                   </div>
+                   <button type="button" onclick="openDocumentModal(${idx})" class="mt-5 px-4 py-2.5 rounded-2xl bg-[#0f2942] hover:bg-[#163a5f] text-white text-sm font-bold self-start transition-colors">Otvoriť / Tlačiť PDF</button>
+               </div>
+           `).join("");
+       }
+
+       function openDocumentModal(idx) {
+           const doc = documentsData[idx];
+           if (!doc) return;
+           openModal(`
+               <div id="print-area">
+                   <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-[#d97706] text-xs font-bold mb-2">${escapeHtml(doc.badge)}</span>
+                   <h3 class="font-extrabold text-2xl text-[#0f2942] mb-4">${escapeHtml(doc.title)}</h3>
+                   <pre class="whitespace-pre-wrap font-sans text-slate-700 text-sm sm:text-base leading-relaxed bg-[#f8fafc] p-5 rounded-2xl border border-slate-200">${escapeHtml(doc.content)}</pre>
+               </div>
+               <div class="mt-5 flex justify-end gap-3">
+                   <button type="button" onclick="window.print()" class="px-5 py-2.5 rounded-2xl bg-[#0284c7] hover:bg-sky-500 text-white text-sm font-bold">Vytlačiť / Uložiť ako PDF</button>
+               </div>
+           `);
+       }
+
+       function filterGallery(filter) {
+           activeGalleryFilter = filter;
+           document.querySelectorAll(".gal-btn").forEach(btn => {
+               const isActive = btn.dataset.filter === filter;
+               btn.className = isActive
+                   ? "gal-btn px-4 py-2.5 rounded-2xl text-sm font-bold bg-[#0f2942] text-white"
+                   : "gal-btn px-4 py-2.5 rounded-2xl text-sm font-semibold bg-white text-[#0f2942] border border-slate-200 hover:bg-slate-50";
+           });
+           renderGallery();
+       }
+
+       function renderGallery() {
+           const items = activeGalleryFilter === "vsetko"
+               ? galleryItems
+               : galleryItems.filter(i => i.cat === activeGalleryFilter);
+           document.getElementById("gallery-grid").innerHTML = items.map(item => `
+               <button type="button" onclick="openGalleryModal(${item.id})" class="text-left bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm hover:border-[#0284c7] transition-all group">
+                   <div class="h-44 bg-gradient-to-br from-[#0f2942] to-[#0284c7] flex items-center justify-center p-6 text-center text-white">
+                       <div>
+                           <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold mb-2">${escapeHtml(item.tag)}</span>
+                           <div class="font-extrabold text-lg">${escapeHtml(item.title)}</div>
+                       </div>
+                   </div>
+                   <div class="p-5">
+                       <p class="text-sm text-slate-600">${escapeHtml(item.subtitle)}</p>
+                       <span class="inline-block mt-3 text-xs font-bold text-[#0284c7] group-hover:underline">Zobraziť detail →</span>
+                   </div>
+               </button>
+           `).join("");
+       }
+
+       function openGalleryModal(id) {
+           const item = galleryItems.find(g => g.id === id);
+           if (!item) return;
+           openModal(`
+               <span class="inline-block px-3 py-1 rounded-full bg-sky-100 text-[#0284c7] text-xs font-bold mb-2">${escapeHtml(item.tag)}</span>
+               <h3 class="font-extrabold text-2xl text-[#0f2942] mb-2">${escapeHtml(item.title)}</h3>
+               <p class="text-slate-600 mb-4">${escapeHtml(item.subtitle)}</p>
+               <div class="p-6 rounded-2xl bg-slate-100 border border-slate-200 text-slate-700 text-sm">${escapeHtml(item.note)}</div>
+           `);
+       }
+
+       function getForumPosts() {
+           try {
+               const saved = JSON.parse(localStorage.getItem("oz_sabinov_forum") || "null");
+               return Array.isArray(saved) && saved.length ? saved : defaultForumPosts;
+           } catch {
+               return defaultForumPosts;
+           }
+       }
+
+       function renderForum() {
+           const posts = getForumPosts();
+           document.getElementById("forum-list").innerHTML = posts.map(p => `
+               <div class="bg-[#163a5f]/90 border border-sky-800/70 rounded-3xl p-5 sm:p-6">
+                   <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                       <div class="flex items-center gap-2">
+                           <span class="font-bold text-white">${escapeHtml(p.author)}</span>
+                           <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-sky-200 text-xs font-semibold">${escapeHtml(p.zo)}</span>
+                       </div>
+                       <span class="text-xs text-sky-200/70">${escapeHtml(p.time)}</span>
+                   </div>
+                   <span class="inline-block text-xs font-bold text-[#fbbf24] mb-2">${escapeHtml(p.topic)}</span>
+                   <p class="text-sky-100/95 text-sm sm:text-base leading-relaxed">${escapeHtml(p.text)}</p>
+               </div>
+           `).join("");
+       }
+
+       function submitForumPost(e) {
+           e.preventDefault();
+           const author = document.getElementById("forum-name").value.trim();
+           const zo = document.getElementById("forum-zo").value;
+           const topic = document.getElementById("forum-topic").value;
+           const text = document.getElementById("forum-msg").value.trim();
+           if (!author || !text) return;
+           const posts = getForumPosts();
+           posts.unshift({ id: Date.now(), author, zo, topic, time: "Práve teraz", text });
+           localStorage.setItem("oz_sabinov_forum", JSON.stringify(posts));
+           e.target.reset();
+           renderForum();
+           showToast("Príspevok bol pridaný (lokálne v prehliadači).");
+       }
+
+       function submitContactForm(e) {
+           e.preventDefault();
+           e.target.reset();
+           showToast("Správa bola zaznamenaná. Pre reálne doručenie na e-mail prepojte formulár s backendom/Netlify Forms.");
+       }
+
+       renderZO();
+       selectRoutePoint("kolin");
+       renderResultsTable();
+       renderNews();
+       renderDocuments();
+       renderGallery();
+       renderForum();
+   </script>
+</body>
+</html>
